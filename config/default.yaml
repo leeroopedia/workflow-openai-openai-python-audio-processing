@@ -1,0 +1,29 @@
+# Default configuration for OpenAI Audio Processing workflows
+#
+# Override any setting via CLI flags or environment variables.
+
+# --- Client ---
+client:
+  # Set via OPENAI_API_KEY environment variable (preferred) or here
+  api_key: null
+  max_retries: 2
+
+# --- Text-to-Speech ---
+tts:
+  model: "tts-1"            # "tts-1" (fast) or "tts-1-hd" (quality)
+  voice: "alloy"             # alloy, ash, ballad, coral, echo, fable, onyx, nova, sage, shimmer
+  response_format: "mp3"     # mp3, opus, aac, flac, wav, pcm
+  speed: 1.0                 # 0.25 to 4.0
+
+# --- Transcription ---
+transcription:
+  model: "whisper-1"         # whisper-1, gpt-4o-transcribe, gpt-4o-mini-transcribe
+  language: null             # ISO-639-1 code (e.g., "en", "fr"); null = auto-detect
+  temperature: 0.0           # 0.0 to 1.0
+  response_format: "text"    # json, text, srt, verbose_json, vtt
+
+# --- Translation ---
+translation:
+  model: "whisper-1"         # Currently only whisper-1 is supported
+  temperature: 0.0
+  response_format: "json"    # json, text, srt, verbose_json, vtt
